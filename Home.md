@@ -12,7 +12,7 @@ All of the above are part of Vandal. With the exception of the datalog scripts, 
 
 The following figure is a high-level overview of our pipeline:
 
-![High-level overview of Vandal analysis pipeline](/images/pipeline-diagram.png)
+![High-level overview of Vandal analysis pipeline](https://github.com/usyd-blockchain/wiki-assets/blob/master/images/pipeline-diagram.png)
 
 ## History and Future of Vandal
 
@@ -145,3 +145,4 @@ $ ls -1 ./*.csv
 The output relations (shown in the `ls` output above) contain the statement in which each instance of the potential vulnerability was detected. In general, a non-empty output relation indicates the presence of a potential security vulnerability in the contract under analysis.
 
 For more details on the Datalog implementation, see the inline source comments in [`/tools/bulk_analyser/spec.dl`](https://github.com/usyd-blockchain/vandal/tree/master/tools/bulk_analyser/spec.dl).
+
