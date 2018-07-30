@@ -6,7 +6,7 @@ Vandal is a framework for analysing Ethereum virtual machine smart contract byte
 - Disassembler
 - Decompiler
 - Bulk analysis scripts
-- Security vulnerability specifications in datalog
+- Security analysis as logic specification using [Souffle](http://souffle-lang.org)
 
 All of the above are part of Vandal. With the exception of the datalog scripts, Vandal is written entirely in Python. Unfortunately, it does not conform to traditional compiler concepts, so the source code may not be intuitive to navigate for someone from a programming languages background.
 
