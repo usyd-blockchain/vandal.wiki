@@ -14,6 +14,13 @@ The following figure is a high-level overview of our pipeline:
 
 ![High-level overview of Vandal analysis pipeline](https://github.com/usyd-blockchain/wiki-assets/blob/master/images/pipeline-diagram.png)
 
+## Publications
+
+* _A Scalable Method to Analyze Gas Costs, Loops and Related Security Vulnerabilities on the Ethereum Virtual Machine_, Michael Kong, Honours Thesis, November 2017, School of Information Technologies, The University of Sydney [[pdf](MKong17.pdf)].
+
+* _MadMax: Surviving Out-of-Gas Conditions in Ethereum Smart Contracts_, 
+Neville Grech, Michael Kong, Anton Jurisevic, Lexi Brent, Bernhard Scholz, Yannis Smaragdakis, SPLASH 2018 OOPSLA, Boston 2018. 
+
 ## History and Future of Vandal
 
 When Vandal was first written, there was very little information available about Ethereum's execution model and smart contract security vulnerabilities relative to now, and it was authored under time pressure in a short span of about 10 weeks. We never intended to build a decompiler - at first, we attempted a peephole analysis to build the control flow graph, but the problem quickly grew in scope as we realized this was insufficient in most cases due the complexity of how jump addresses are propagated within Ethereum's stack-based execution model.
@@ -145,4 +152,3 @@ $ ls -1 ./*.csv
 The output relations (shown in the `ls` output above) contain the statement in which each instance of the potential vulnerability was detected. In general, a non-empty output relation indicates the presence of a potential security vulnerability in the contract under analysis.
 
 For more details on the Datalog implementation, see the inline source comments in [`/tools/bulk_analyser/spec.dl`](https://github.com/usyd-blockchain/vandal/tree/master/tools/bulk_analyser/spec.dl).
-
