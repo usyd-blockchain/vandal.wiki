@@ -16,7 +16,7 @@ The following figure is a high-level overview of our pipeline:
 
 ## Publications
 
-* _A Scalable Method to Analyze Gas Costs, Loops and Related Security Vulnerabilities on the Ethereum Virtual Machine_, Michael Kong, Honours Thesis, November 2017, School of Information Technologies, The University of Sydney [[pdf](MKong17.pdf)].
+* _A Scalable Method to Analyze Gas Costs, Loops and Related Security Vulnerabilities on the Ethereum Virtual Machine_, Michael Kong, Honours Thesis, November 2017, School of Information Technologies, The University of Sydney [[pdf](pubs/MKong17.pdf)].
 
 * _MadMax: Surviving Out-of-Gas Conditions in Ethereum Smart Contracts_, 
 Neville Grech, Michael Kong, Anton Jurisevic, Lexi Brent, Bernhard Scholz, Yannis Smaragdakis, SPLASH 2018 OOPSLA, Boston 2018. 
