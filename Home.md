@@ -1,14 +1,14 @@
 # Overview of Vandal
 
-Vandal is a framework for analysing Ethereum virtual machine smart contract bytecode. The analysis pipeline consists of several components:
+Vandal is an analysis pipeline for analysing Ethereum virtual machine smart contract bytecode. The analysis pipeline consists of several stages:
 
 - Scraper
 - Disassembler
 - Decompiler
-- Bulk analysis scripts
+- Extractor
 - Security analysis as logic specification using [Souffle](http://souffle-lang.org)
 
-All of the above are part of Vandal. With the exception of the datalog scripts, Vandal is written entirely in Python. Unfortunately, it does not conform to traditional compiler concepts, so the source code may not be intuitive to navigate for someone from a programming languages background.
+All of the above are part of Vandal. With the exception of the logic specifications for security analyses, Vandal is written entirely in Python. 
 
 The following figure is a high-level overview of our pipeline:
 
@@ -21,19 +21,23 @@ The following figure is a high-level overview of our pipeline:
 * _MadMax: Surviving Out-of-Gas Conditions in Ethereum Smart Contracts_, 
 Neville Grech, Michael Kong, Anton Jurisevic, Lexi Brent, Bernhard Scholz, Yannis Smaragdakis, SPLASH 2018 OOPSLA, Boston 2018. 
 
+* _Vandal: Vandal: A Scalable Security Analysis Framework for Smart Contracts_,
+ Lexi Brent, Anton Jurisevic, Michael Kong, Eric Liu, Francois
+  Gauthier, Vincent Gramoli, Ralph Holz, Bernhard Scholz, Technical Report, School of Information Technologies, The University of Sydney, Sydney, Australia, September 2018 [[pdf]](pubs/vandal.pdf)]. To appear on Arxiv.org as well.
+
 ## History and Future of Vandal
 
-When Vandal was first written, there was very little information available about Ethereum's execution model and smart contract security vulnerabilities relative to now, and it was authored under time pressure in a short span of about 10 weeks. We never intended to build a decompiler - at first, we attempted a peephole analysis to build the control flow graph, but the problem quickly grew in scope as we realized this was insufficient in most cases due the complexity of how jump addresses are propagated within Ethereum's stack-based execution model.
+When Vandal was first written, there was very little information available about Ethereum's execution model and smart contract security vulnerabilities relative to now, and it was authored under time pressure in a short span of about 10 weeks. We never intended to build a decompiler - at first, we attempted a peephole analysis to build the control flow graph, but the problem quickly grew in scope as we realized this was insufficient in most cases due to the complexity of how jump addresses are propagated within Ethereum's stack-based execution model.
 
 Given our extensive experience and hindsight, in future we intend to re-write Vandal from scratch, conforming to traditional compiler design. This will likely be done once again in Python, because the scale of problems we deal with here is small enough that there is no foreseeable benefit to using a lower-level language like C, and Python offers many features that greatly simplify and expedite development.
 
 ## Scraper
 
-The scraper is a tool which accesses the JSON-RPC API of a running Parity Ethereum client and makes scrapes all smart contracts from the blockchain via API requests. It allows us to perform empirical measurements of the prevalence of potential vulnerabilities in the wild. Unfortunately it has not yet been cleared for public release, so it is not included as part of Vandal at this stage. For more information, please contact us directly.
+The scraper is a tool which accesses the JSON-RPC API of a running Parity Ethereum client and makes scrapes all smart contracts from the blockchain via API requests. It allows us to perform empirical measurements of the prevalence of potential vulnerabilities in the wild. Unfortunately, it has not yet been cleared for public release, so it is not included as part of Vandal at this stage. For more information, please contact us directly.
 
 ## Disassembler
 
-Our disassembler is similar to the official Ethereum disassembler, but provides extra functionality such as basic block splitting and syntax highlighting. It leverages the parsing logic already implemented in our decompiler. Originally, our decompiler only accepted disassembly as input, but now accepts bytecode directly by default.
+Our disassembler is similar to the official Ethereum disassembler but provides extra functionality such as basic block splitting and syntax highlighting. It leverages the parsing logic already implemented in our decompiler. Originally, our decompiler only accepted disassembly as input, but now accepts bytecode directly by default.
 
 The disassembler is implemented in `/bin/disassemble`, and provides a command line interface using Python's `argparse`. To see the available command line arguments, type `bin/disassemble --help`.
 
