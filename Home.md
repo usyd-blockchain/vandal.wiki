@@ -23,7 +23,7 @@ Neville Grech, Michael Kong, Anton Jurisevic, Lexi Brent, Bernhard Scholz, Yanni
 
 * _Vandal: Vandal: A Scalable Security Analysis Framework for Smart Contracts_,
  Lexi Brent, Anton Jurisevic, Michael Kong, Eric Liu, Francois
-  Gauthier, Vincent Gramoli, Ralph Holz, Bernhard Scholz, Technical Report, School of Information Technologies, The University of Sydney, Sydney, Australia, September 2018 [[pdf]](pubs/Vandal18.pdf)]. To appear on Arxiv.org as well.
+  Gauthier, Vincent Gramoli, Ralph Holz, Bernhard Scholz, Technical Report, School of Information Technologies, The University of Sydney, Sydney, Australia, September 2018 [[[pdf](pubs/Vandal18.pdf)]. To appear on Arxiv.org as well.
 
 ## History and Future of Vandal
 
