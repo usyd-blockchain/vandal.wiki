@@ -1,10 +1,10 @@
-# Contents
+## Contents
 
 - [Overview](#overview)
 
 ---
 
-# Overview
+## Overview
 
 Vandal was developed as a platform for detecting potential security
 vulnerabilities in compiled contract bytecode, and supports rapid development
