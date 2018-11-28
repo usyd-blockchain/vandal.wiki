@@ -1,3 +1,22 @@
+# Getting Started with Vandal
+
+Vandal was developed as a platform for detecting potential security
+vulnerabilities in compiled contract bytecode, and supports rapid development
+and prototyping of new vulnerability specifications written in Datalog.
+However, this approach is more general: using Vandal, it is possible to
+construct arbitrary program analyses over the intermediate representation of
+a contract. Vandal includes a static program analysis library that predefines
+many useful Datalog relations.
+
+The main components of Vandal are:
+1. Disassembler (Python)
+2. Decompiler (Python)
+3. Analysis library (Datalog)
+
+The decompiler and disassembler share many of the same modules located in
+`src/`. The Datalog analysis library is designed to run on the Souffle Datalog
+engine, and is located in `datalog/`.
+
 ## Prerequisites
 
 An installation of **Python 3.5** or later is required, alongside various
