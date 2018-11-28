@@ -1,3 +1,7 @@
+The following relations are defined by the Vandal static analysis library ([datalog/lib/vandal.dl](https://github.com/usyd-blockchain/vandal/blob/master/datalog/lib/vandal.dl)) and may be used when writing new Datalog specifications.
+
+---
+
 - `callResult(var:Variable, stmt:Statement)`
 
   - `var` is a register variable in which the return value of a
