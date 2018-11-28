@@ -50,7 +50,7 @@ Each respective line of this rule says that:
 
 Relations `op`, `use`, and `value` are produced by the Vandal decompiler. The
 Vandal static analysis library also pre-defines many useful relations; these are
-documented [on this wiki page](#TODO).
+documented [on this wiki page](https://github.com/usyd-blockchain/vandal/wiki/Vandal-Static-Analysis-Library-%E2%80%94-Datalog-Relations).
 
 This single rule encapsulates our entire analysis. If we wanted to gather additional information in future, we could add more output relations or add additional fields to the existing relation.
 
