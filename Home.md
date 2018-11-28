@@ -6,6 +6,8 @@
   - [Scraper](#scraper)
   - [Disassembler](#disassembler)
   - [Decompiler](#decompiler)
+    - [Overview](#overview)
+    - [Implementation](#implementation)
   - [Bulk Analysis Scripts](#bulk-analysis-scripts)
   - [Datalog Specifications](#datalog-specifications)
 
