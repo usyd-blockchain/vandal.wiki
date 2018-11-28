@@ -1,7 +1,7 @@
 ## Datalog Specification
 
 As a simple example, suppose we wanted to write an analysis that lists all
-static addresses used in `CALL` instructions. Let's begin with the following
+static addresses used in `CALL` instructions in the contract. Let's begin with the following
 empty template that simply imports Vandal's core static analysis library:
 
 ```
