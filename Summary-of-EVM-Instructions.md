@@ -87,6 +87,8 @@ We also have a substate A, maintained during execution, which contains the follo
 
 At each instruction, gas fees are charged, state is update, and the program counter increments (or jumps).
 
+---
+
 ## Instructions
 
 ### Definitions
