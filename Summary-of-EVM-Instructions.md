@@ -1,3 +1,15 @@
+### Contents
+
+- [General Machine Info](#general-machine-info)
+  - [Jumps](#jumps)
+  - [Exceptions](#exceptions)
+  - [Fees](#fees)
+  - [Execution Environment](#execution-environment)
+  - [Execution](#execution)
+- [Instructions](#instructions)
+
+---
+
 ## General Machine Info
 
 * word size: 256 bits
@@ -7,13 +19,13 @@
 All memory locations are initially zero. Program code is stored in a ROM, not easily accessible
 
 
-## Jumps
+### Jumps
 
 A JUMP or JUMPI instruction sets the program counter and therefore starts execution off again from some newly-specified instruction.
 These must jump to some explicit JUMPDEST instruction, that is not an argument literal of another instruction. 
 
 
-## Exceptions
+### Exceptions
 
 There is only one type of exception. If one occurs, return to the state prior to the current execution, but consume all gas. Exceptions may occur in any of the following circumstances:
 
@@ -23,7 +35,7 @@ There is only one type of exception. If one occurs, return to the state prior to
 * The stack size would exceed 1024 if the next instruction were to be executed
 
 
-## Fees
+### Fees
 Gas fees may be charged for the following reasons:
 
 * Intrinsic fees charged for computation performed by each instruction
@@ -31,7 +43,7 @@ Gas fees may be charged for the following reasons:
 * gas may be paid to compensate for extra memory usage
 
 
-## Execution Environment
+### Execution Environment
 
 The currently executing contract has access to a tuple **I**, with the following fields:
 
@@ -61,7 +73,7 @@ We also have a substate A, maintained during execution, which contains the follo
 * **A_r** : Refund balance, accrued by setting nonzero values in **σ** to zero, using the SSTORE instruction.
 
 
-## Execution
+### Execution
 
 At each instruction, gas fees are charged, state is update, and the program counter increments (or jumps).
 
