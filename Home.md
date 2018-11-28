@@ -1,13 +1,13 @@
-# Contents
+### Contents
 
-[Overview of Vandal](#overview-of-vandal)
-- [Publications](#publications)
-- [History and Future of Vandal](#history-and-future-of-vandal)
-- [Scraper](#scraper)
-- [Disassembler](#disassembler)
-- [Decompiler](#decompiler)
-- [Bulk Analysis Scripts](#bulk-analysis-scripts)
-- [Datalog Specifications](#datalog-specifications)
+- [Overview of Vandal](#overview-of-vandal)
+  - [Publications](#publications)
+  - [History and Future of Vandal](#history-and-future-of-vandal)
+  - [Scraper](#scraper)
+  - [Disassembler](#disassembler)
+  - [Decompiler](#decompiler)
+  - [Bulk Analysis Scripts](#bulk-analysis-scripts)
+  - [Datalog Specifications](#datalog-specifications)
 
 ---
 
