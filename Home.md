@@ -86,7 +86,7 @@ When reading our code, it's helpful to understand some naming conventions and de
 | Function | As in the class `function.Function`, and references to "functions" in our source code and comments. We are referring to a function defined in a Solidity smart contract. Note that the EVM does not have a native concept of functions. |
 | EVM | Ethereum Virtual Machine code --- raw bytecode (or its disassembly) as intended to run on the EVM |
 | CFG      | Control Flow Graph --- a graph containing basic blocks as nodes, and `JUMP`/`JUMPI` instructions as edges.                                                                                                                              |
-| OpCode   | As in `/src/opcodes.py` / `opcodes.OpCode`: a valid EVM bytecode operation, as defined in Appendix H of the [Ethereum Yellowpaper](http://yellowpaper.io/).                                                                                                                                       |
+| OpCode   | As in `src/opcodes.py` / `opcodes.OpCode`: a valid EVM bytecode operation, as defined in Appendix H of the [Ethereum Yellowpaper](http://yellowpaper.io/).                                                                                                                                       |
 | EVMOp    | A concrete EVM opcode existing in some EVM bytecode.                                                                                                                                                                                        |
 | TACOp    | A concrete operation existing in some intermediate representation code.                                                                                                                                                                 |
 
@@ -104,42 +104,42 @@ The idea is that our decompiler transforms EVM bytecode into the TAC/IR form thr
 2. Convert each EVM basic block to a corresponding TAC/IR basic block.
 3. Build a CFG for the TAC/IR blocks by performing iterative data flow analysis to resolve jump addresses (graph edges).
 
-Once this process is complete, output is generated using one or more `Exporter` classes defined in `/src/exporter.py`.
+Once this process is complete, output is generated using one or more `Exporter` classes defined in `src/exporter.py`.
 
 ### Implementation
 
-Most of the decompiler implementation is contained in `/src`. Each of these libraries is described below:
-- `/src/blockparse.py` --- contains classes for parsing raw input formats, including EVM bytecode and disassembly such as the output from our disassembler. The parsers convert each bytecode to a corresponding `evm_cfg.EVMOp` object, and return a list of basic blocks (`evm_cfg.EVMBasicBlock`).
+Most of the decompiler implementation is contained in `src`. Each of these libraries is described below:
+- `src/blockparse.py` --- contains classes for parsing raw input formats, including EVM bytecode and disassembly such as the output from our disassembler. The parsers convert each bytecode to a corresponding `evm_cfg.EVMOp` object, and return a list of basic blocks (`evm_cfg.EVMBasicBlock`).
 
-- `/src/cfg.py` --- defines base classes for `ControlFlowGraph` and `BasicBlock`.
+- `src/cfg.py` --- defines base classes for `ControlFlowGraph` and `BasicBlock`.
 
-- `/src/dataflow.py` --- contains functions, each of which accepts a `ControlFlowGraph`, and performs a different type of data flow analysis over the graph, including fixed point, stack size, and stack state analyses.
+- `src/dataflow.py` --- contains functions, each of which accepts a `ControlFlowGraph`, and performs a different type of data flow analysis over the graph, including fixed point, stack size, and stack state analyses.
 
-- `/src/evm_cfg.py` --- specializes the `cfg.ControlFlowGraph` and `cfg.BasicBlock` for representing a control flow graph for EVM bytecode.
+- `src/evm_cfg.py` --- specializes the `cfg.ControlFlowGraph` and `cfg.BasicBlock` for representing a control flow graph for EVM bytecode.
 
-- `/src/tac_cfg.py` --- specializes the `evm_cfg.*` classes for representing a contract in our intermediate representation. These classes also contain specialised helper methods for performing data flow analyses, such as finding dominators, post-dominators, block splitting, duplicate block removal, etc. It also defines `tac_cfg.Destackifier`, a class which transforms individual `evm_cfg.EVMBasicBlock` instances to `tac_cfg.TACBasicBlock` instances; and helper classes `TACOp`, `TACAssignOp`, `TACArg`, and `TACLocRef` for our intermediate representation.
+- `src/tac_cfg.py` --- specializes the `evm_cfg.*` classes for representing a contract in our intermediate representation. These classes also contain specialised helper methods for performing data flow analyses, such as finding dominators, post-dominators, block splitting, duplicate block removal, etc. It also defines `tac_cfg.Destackifier`, a class which transforms individual `evm_cfg.EVMBasicBlock` instances to `tac_cfg.TACBasicBlock` instances; and helper classes `TACOp`, `TACAssignOp`, `TACArg`, and `TACLocRef` for our intermediate representation.
 
-- `/src/exporter.py` --- defines classes which produce Vandal's output representations from a given control flow graph. Each class inherits from abstract base class `exporter.Exporter`, and accepts a CFG instance in its constructor, and contains an `export()` function, which produces the output.
+- `src/exporter.py` --- defines classes which produce Vandal's output representations from a given control flow graph. Each class inherits from abstract base class `exporter.Exporter`, and accepts a CFG instance in its constructor, and contains an `export()` function, which produces the output.
 
-- `/src/function.py` --- classes for extracting Solidity functions from a contract's control flow graph, based on identification of function signatures used in the function dispatcher created by a compiler.
+- `src/function.py` --- classes for extracting Solidity functions from a contract's control flow graph, based on identification of function signatures used in the function dispatcher created by a compiler.
 
-- `/src/lattice.py` --- classes implementing a [lattice](https://en.wikipedia.org/wiki/Lattice_(order)), which is used for fixed point data flow analysis.
+- `src/lattice.py` --- classes implementing a [lattice](https://en.wikipedia.org/wiki/Lattice_(order)), which is used for fixed point data flow analysis.
 
-- `/src/memtypes.py` --- classes for representing and working with register variables as used in our IR. Variables may be constant, set-valued, or unknown.
+- `src/memtypes.py` --- classes for representing and working with register variables as used in our IR. Variables may be constant, set-valued, or unknown.
 
-- `/src/opcodes.py` --- defines the EVM instruction set, using the information from Appendix H of the [Ethereum Yellowpaper](http://yellowpaper.io/).
+- `src/opcodes.py` --- defines the EVM instruction set, using the information from Appendix H of the [Ethereum Yellowpaper](http://yellowpaper.io/).
 
-- `/src/patterns.py` --- object-oriented patterns (e.g. `Visitor`) used in other classes.
+- `src/patterns.py` --- object-oriented patterns (e.g. `Visitor`) used in other classes.
 
-- `/src/settings.py` --- defines valid settings keys for `config.ini`, and contains logic for reading the INI file using Python's `configparser`.
+- `src/settings.py` --- defines valid settings keys for `config.ini`, and contains logic for reading the INI file using Python's `configparser`.
 
 ## Bulk Analysis Scripts
 
 Our bulk analysis scripts are designed to take a directory full of raw smart contract bytecode in hexadecimal format (e.g. the output of our scraper), one contract per file, and run each contract through our pipeline. It collates output into a single JSON file and uses `multiprocessing` for parallelisation. It requires that [Souffle](https://github.com/souffle-lang/souffle) be installed and available in `$PATH`.
 
-For more information, see the files in [/tools/bulk_analyser](https://github.com/usyd-blockchain/vandal/tree/master/tools/bulk_analyser). In particular, see [README.md](https://github.com/usyd-blockchain/vandal/tree/master/tools/bulk_analyser/README.md) and the Python source code comments.
+For more information, see the files in [tools/bulk_analyser](https://github.com/usyd-blockchain/vandal/tree/mastertools/bulk_analyser). In particular, see [README.md](https://github.com/usyd-blockchain/vandal/tree/mastertools/bulk_analyser/README.md) and the Python source code comments.
 
-There is an alternative bulk analysis system available in [/tools/analyser](https://github.com/usyd-blockchain/vandal/tree/master/tools/analyser), which uses a Ruby glue script and parallelised bash jobs.
+There is an alternative bulk analysis system available in [tools/analyser](https://github.com/usyd-blockchain/vandal/tree/mastertools/analyser), which uses a Ruby glue script and parallelised bash jobs.
 
 ## Datalog Specifications
 
