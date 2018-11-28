@@ -16,14 +16,14 @@ The following figure is a high-level overview of our pipeline:
 
 ## Publications
 
-* _A Scalable Method to Analyze Gas Costs, Loops and Related Security Vulnerabilities on the Ethereum Virtual Machine_, Michael Kong, Honours Thesis, November 2017, School of Information Technologies, The University of Sydney [[pdf](pubs/MKong17.pdf)].
-
 * _MadMax: Surviving Out-of-Gas Conditions in Ethereum Smart Contracts_, 
-Neville Grech, Michael Kong, Anton Jurisevic, Lexi Brent, Bernhard Scholz, Yannis Smaragdakis, SPLASH 2018 OOPSLA, Boston 2018. 
+Neville Grech, Michael Kong, Anton Jurisevic, Lexi Brent, Bernhard Scholz, Yannis Smaragdakis, SPLASH 2018 OOPSLA, Boston, November 2018. [[pdf](pubs/Grech18-OOPSLA.pdf)] [[BibTeX](pubs/Grech18.bib)]
 
-* _Vandal: Vandal: A Scalable Security Analysis Framework for Smart Contracts_,
+* _Vandal: A Scalable Security Analysis Framework for Smart Contracts_,
  Lexi Brent, Anton Jurisevic, Michael Kong, Eric Liu, Francois
-  Gauthier, Vincent Gramoli, Ralph Holz, Bernhard Scholz, Technical Report, School of Information Technologies, The University of Sydney, Sydney, Australia, September 2018 [[[pdf](pubs/Vandal18.pdf)]. To appear on Arxiv.org as well.
+  Gauthier, Vincent Gramoli, Ralph Holz, Bernhard Scholz, Technical Report, School of Information Technologies, The University of Sydney, Sydney, Australia, September 2018. [[pdf](https://arxiv.org/pdf/1809.03981.pdf)] [[BibTeX](pubs/Vandal18.bib)]
+
+* _A Scalable Method to Analyze Gas Costs, Loops and Related Security Vulnerabilities on the Ethereum Virtual Machine_, Michael Kong, Honours Thesis, November 2017, School of Information Technologies, The University of Sydney [[pdf](pubs/MKong17.pdf)] [[BibTeX](pubs/MKong17.bib)]
 
 ## History and Future of Vandal
 
