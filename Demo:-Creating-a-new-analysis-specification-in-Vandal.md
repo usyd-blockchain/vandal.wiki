@@ -1,3 +1,10 @@
+### Contents
+
+- [Datalog Specification](#datalog-specification)
+- [Executing the Analysis](#executing-the-analysis)
+
+---
+
 ## Datalog Specification
 
 As a simple example, suppose we wanted to write an analysis that lists all
