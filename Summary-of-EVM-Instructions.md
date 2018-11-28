@@ -7,6 +7,16 @@
   - [Execution Environment](#execution-environment)
   - [Execution](#execution)
 - [Instructions](#instructions)
+  - [Definitions](#definitions)
+  - [Arithmetic Operations](#arithmetic-operations)
+  - [Comparisons and Bitwise Logic](#comparisons-and-bitwise-logic)
+  - [SHA3](#sha3)
+  - [Environment Information](#environment-information)
+  - [Block Information](#block-information)
+  - [Stack, Memory, Storage, and Flow Operations]()
+  - [Stack Manipulation](#stack-manipulation)
+  - [Logging](#logging)
+  - [System Operations](#system-operations)
 
 ---
 
@@ -137,7 +147,7 @@ In what follows, truth is represented by 1, falsehood by 0.
 
 
 
-### Environmental Information
+### Environment Information
 
 | **Value** | **Name** | **Behaviour** | **Stack** | **Gas Cost** |
 |-----------|----------|---------------|-----------|--------------|
@@ -159,7 +169,7 @@ In what follows, truth is represented by 1, falsehood by 0.
 
 
 
-### Block information
+### Block Information
 
 | **Value** | **Name** | **Behaviour** | **Stack** | **Gas Cost** |
 |-----------|----------|---------------|-----------|--------------|
