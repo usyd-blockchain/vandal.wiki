@@ -48,11 +48,11 @@ Each respective line of this rule says that:
 2. Some variable `addrVar` is passed as the 2nd positional argument to the operation in our `callStmt`.
 3. The `addrVar` variable has a known, constant value `staticAddrValue`.
 
-This single rule encapsulates our entire analysis. If we wanted to gather additional information in future, we could add more output relations or add additional fields to the existing relation.
-
 Relations `op`, `use`, and `value` are produced by the Vandal decompiler. The
 Vandal static analysis library also pre-defines many useful relations; these are
 documented [on this wiki page](#TODO).
+
+This single rule encapsulates our entire analysis. If we wanted to gather additional information in future, we could add more output relations or add additional fields to the existing relation.
 
 ---
 
