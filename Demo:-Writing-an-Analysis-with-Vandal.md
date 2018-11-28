@@ -6,7 +6,6 @@ empty template that simply imports Vandal's core static analysis library:
 
 ```
 #include "lib/vandal.dl"
-
 ```
 
 ---
@@ -54,6 +53,8 @@ This single rule encapsulates our entire analysis. If we wanted to gather additi
 Relations `op`, `use`, and `value` are produced by the Vandal decompiler. The
 Vandal static analysis library contains several useful relations, which are
 documented [on this page](#TODO).
+
+---
 
 ## Executing the Analysis
 
