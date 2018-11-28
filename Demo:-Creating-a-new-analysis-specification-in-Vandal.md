@@ -54,11 +54,13 @@ documented [on this wiki page](#TODO).
 
 This single rule encapsulates our entire analysis. If we wanted to gather additional information in future, we could add more output relations or add additional fields to the existing relation.
 
+Analyses should be saved in the `datalog/` directory.
+
 ---
 
 ## Executing the Analysis
 
-Here's how we can execute the analysis, assuming that the current working directory is the root of the `vandal` repository:
+First, ensure that the new analysis is saved in the `datalog/` directory with a `.dl` extension. In this example, we assume that it is saved as `datalog/const_call_addresses.dl`. Here's how the analysis can be executed, assuming that the current working directory is the root of the `vandal` repository:
 
 ```
 $ mkdir output
