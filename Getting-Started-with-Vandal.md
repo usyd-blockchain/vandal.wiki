@@ -1,4 +1,10 @@
-# Getting Started with Vandal
+# Contents
+
+- [Overview](#overview)
+
+---
+
+# Overview
 
 Vandal was developed as a platform for detecting potential security
 vulnerabilities in compiled contract bytecode, and supports rapid development
@@ -133,3 +139,34 @@ and output into an html file:
 $ solc --bin-runtime loop.sol | tail -n 1 > loop.hex
 $ bin/decompile -n -v -c "remove_unreachable=1" -g loop.html loop.hex
 ```
+
+## Code Documentation
+
+Sphinx is used to generate code documentation for the decompiler. Sphinx source
+files are in `doc/source/`. To build clean HTML documentation, run:
+
+```
+$ make clean doc
+```
+
+from the repository root. The generated documentation will be placed in
+`doc/build/html/index.html`.
+
+
+## Tests
+
+To run all tests, first initialize git submodules:
+
+```
+$ git submodule update --init --recursive
+$ git pull --recurse-submodules
+```
+
+Then, run:
+
+```
+$ make test
+```
+
+Currently Vandal only contains tests for the decompiler. There are no tests for
+the Datalog code.
