@@ -44,7 +44,7 @@ To run the Datalog analysis, Souffle should be installed with the `souffle`
 binary in `$PATH`. Installation instructions can be found
 [here](https://souffle-lang.github.io/download/).
 
-## Usage
+## Basic Usage
 
 The decompiler and disassembler, respectively, can be invoked as follows:
 
