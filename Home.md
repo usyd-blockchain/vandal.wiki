@@ -6,7 +6,7 @@ Vandal is an analysis pipeline for analysing Ethereum virtual machine smart cont
 - Disassembler
 - Decompiler
 - Extractor
-- Security analysis as logic specification using [Souffle](http://souffle-lang.org)
+- Security analysis as logic specifications using [Souffle](http://souffle-lang.org)
 
 All of the above are part of Vandal. With the exception of the logic specifications for security analyses, Vandal is written entirely in Python. 
 
@@ -18,28 +18,28 @@ The following figure is a high-level overview of our pipeline:
 
 * _Vandal: A Scalable Security Analysis Framework for Smart Contracts_,
  Lexi Brent, Anton Jurisevic, Michael Kong, Eric Liu, Francois
-  Gauthier, Vincent Gramoli, Ralph Holz, Bernhard Scholz, Technical Report, School of Information Technologies, The University of Sydney, Sydney, Australia, September 2018. [[pdf](https://arxiv.org/pdf/1809.03981.pdf)] [[BibTeX](pubs/Vandal18.bib)]
+  Gauthier, Vincent Gramoli, Ralph Holz, Bernhard Scholz, Technical Report, School of Computer Science, The University of Sydney, Sydney, Australia, September 2018. [[pdf](https://arxiv.org/pdf/1809.03981.pdf)] [[BibTeX](pubs/Vandal18.bib)]
 
-* _MadMax: Surviving Out-of-Gas Conditions in Ethereum Smart Contracts_, 
+* _MadMax: Surviving Out-of-Gas Conditions in Ethereum Smart Contracts_,
 Neville Grech, Michael Kong, Anton Jurisevic, Lexi Brent, Bernhard Scholz, Yannis Smaragdakis, SPLASH 2018 OOPSLA, Boston, November 2018. [[pdf](pubs/Grech18-OOPSLA.pdf)] [[BibTeX](pubs/Grech18.bib)]
 
-* _A Scalable Method to Analyze Gas Costs, Loops and Related Security Vulnerabilities on the Ethereum Virtual Machine_, Michael Kong, Honours Thesis, November 2017, School of Information Technologies, The University of Sydney. [[pdf](pubs/MKong17.pdf)] [[BibTeX](pubs/MKong17.bib)]
+* _A Scalable Method to Analyze Gas Costs, Loops and Related Security Vulnerabilities on the Ethereum Virtual Machine_, Michael Kong, Honours Thesis, November 2017, School of Computer Science, The University of Sydney. [[pdf](pubs/MKong17.pdf)] [[BibTeX](pubs/MKong17.bib)]
 
 ## History and Future of Vandal
 
-When Vandal was first written, there was very little information available about Ethereum's execution model and smart contract security vulnerabilities relative to now, and it was authored under time pressure in a short span of about 10 weeks. We never intended to build a decompiler - at first, we attempted a peephole analysis to build the control flow graph, but the problem quickly grew in scope as we realized this was insufficient in most cases due to the complexity of how jump addresses are propagated within Ethereum's stack-based execution model.
+When Vandal was first written, there was very little information available about Ethereum's execution model and smart contract security vulnerabilities relative to now, and it was authored under time pressure in a short span of about 10 weeks. We never intended to build a decompiler -- at first, we attempted a peephole analysis to build the control flow graph, but the problem quickly grew in scope as we realized this was insufficient in most cases due to the complexity of how jump addresses are propagated within Ethereum's stack-based execution model.
 
-Given our extensive experience and hindsight, in future we intend to re-write Vandal from scratch, conforming to traditional compiler design. This will likely be done once again in Python, because the scale of problems we deal with here is small enough that there is no foreseeable benefit to using a lower-level language like C, and Python offers many features that greatly simplify and expedite development.
+Given our extensive experience and hindsight, in future we intend to re-write Vandal from scratch, conforming to traditional compiler design.
 
 ## Scraper
 
-The scraper is a tool which accesses the JSON-RPC API of a running Parity Ethereum client and makes scrapes all smart contracts from the blockchain via API requests. It allows us to perform empirical measurements of the prevalence of potential vulnerabilities in the wild. Unfortunately, it has not yet been cleared for public release, so it is not included as part of Vandal at this stage. For more information, please contact us directly.
+The scraper is a tool which accesses the JSON-RPC API of a running Parity Ethereum client and makes scrapes all smart contracts from the blockchain via API requests. It allows us to perform empirical measurements of the prevalence of potential vulnerabilities in the wild. Unfortunately, it has not been cleared for public release, so it is not included as part of Vandal at this stage. For more information, please contact us directly.
 
 ## Disassembler
 
 Our disassembler is similar to the official Ethereum disassembler but provides extra functionality such as basic block splitting and syntax highlighting. It leverages the parsing logic already implemented in our decompiler. Originally, our decompiler only accepted disassembly as input, but now accepts bytecode directly by default.
 
-The disassembler is implemented in `/bin/disassemble`, and provides a command line interface using Python's `argparse`. To see the available command line arguments, type `bin/disassemble --help`.
+There is a command-line interface for executing the disassembler at `/bin/disassemble`. To see the available command line arguments, type `bin/disassemble --help`.
 
 ## Decompiler
 
@@ -124,35 +124,25 @@ Our bulk analysis scripts are designed to take a directory full of raw smart con
 
 For more information, see the files in [/tools/bulk_analyser](https://github.com/usyd-blockchain/vandal/tree/master/tools/bulk_analyser). In particular, see [README.md](https://github.com/usyd-blockchain/vandal/tree/master/tools/bulk_analyser/README.md) and the Python source code comments.
 
+There is an alternative bulk analysis system available in [/tools/analyser](https://github.com/usyd-blockchain/vandal/tree/master/tools/analyser), which uses a Ruby glue script and parallelised bash jobs.
+
 ## Datalog Specifications
 
-We detect the potential presence of potential security vulnerabilities using Datalog relations which we wrote for use with the [Souffle](https://github.com/souffle-lang/souffle) Datalog engine. All of the relevant datalog is currently contained in a single file: [`/tools/bulk_analyser/spec.dl`](https://github.com/usyd-blockchain/vandal/tree/master/tools/bulk_analyser/spec.dl). When executing `spec.dl`, it is expected that EDB relations created by the decompiler for a single contract (when using the `--tsv` CLI flag) will be present in the working directory.
+We detect the potential presence of potential security vulnerabilities using Datalog relations which we wrote for use with the [Souffle](https://github.com/souffle-lang/souffle) Datalog engine. All of the relevant datalog is currently contained in the [datalog/](https://github.com/usyd-blockchain/vandal/tree/master/datalog) directory. 
 
-For example, a very simple vulnerability specification is for detecting the use of the `ORIGIN` opcode. This is implemented in `spec.dl` as follows:
+For example, a very simple vulnerability specification is for detecting the use of the `ORIGIN` opcode. This is implemented in `datalog/demo_analyses.dl` as follows:
 
-```prolog
+```
 .decl originUsed(stmt:Statement)
 .output originUsed
-originUsed(stmt) :- originResult(originVar, stmt), depends(useVar, originVar),
-		    usedInStateOrCond(useVar, stmt).
+
+originUsed(useStmt) :-
+  op(originStmt, "ORIGIN"),
+  def(originVar, originStmt),
+  depends(useVar, originVar),
+  usedInStateOrCond(useVar, useStmt).
 ```
 
-Here's a complete example of manual decompilation and analysis for a single contract, assuming the shell's current working directory is the Vandal repository root:
-
-```
-$ bin/decompile -n -t ./EDB ./examples/multisig.hex -o CALL JUMPI SSTORE SLOAD MLOAD MSTORE -d
-$ cd EDB
-$ souffle -F ./ -D ./ ../tools/bulk_analyser/spec.dl
-$ ls -1 ./*.csv
-./accessibleSuicide.csv
-./checkedCallStateUpdate.csv
-./checkedCallThrows.csv
-./originUsed.csv
-./reentrantCall.csv
-./uncheckedCall.csv
-./unsecuredValueSend.csv
-```
-
-The output relations (shown in the `ls` output above) contain the statement in which each instance of the potential vulnerability was detected. In general, a non-empty output relation indicates the presence of a potential security vulnerability in the contract under analysis.
-
-For more details on the Datalog implementation, see the inline source comments in [`/tools/bulk_analyser/spec.dl`](https://github.com/usyd-blockchain/vandal/tree/master/tools/bulk_analyser/spec.dl).
+We have written [a simple demo
+tutorial](https://github.com/usyd-blockchain/vandal/wiki/Demo:-Creating-a-new-analysis-specification-in-Vandal)
+showing how to implement a new Datalog analysis specification with Vandal.
