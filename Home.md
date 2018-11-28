@@ -1,3 +1,16 @@
+# Contents
+
+[Overview of Vandal](#overview-of-vandal)
+- [Publications](#publications)
+- [History and Future of Vandal](#history-and-future-of-vandal)
+- [Scraper](#scraper)
+- [Disassembler](#disassembler)
+- [Decompiler](#decompiler)
+- [Bulk Analysis Scripts](#bulk-analysis-scripts)
+- [Datalog Specifications](#datalog-specifications)
+
+---
+
 # Overview of Vandal
 
 Vandal is an analysis pipeline for analysing Ethereum virtual machine smart contract bytecode. The analysis pipeline consists of several stages:
