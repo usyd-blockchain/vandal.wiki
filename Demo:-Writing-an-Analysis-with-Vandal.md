@@ -57,4 +57,29 @@ documented [on this page](#TODO).
 
 ## Executing the Analysis
 
-TODO
+Here's how we can execute the analysis, assuming that the current working directory is the root of the `vandal` repository:
+
+```
+$ mkdir output
+
+$ cd output
+
+$ ../bin/analyze.sh ../examples/const_call.hex ../datalog/const_call_addresses.dl
++++ dirname ../bin/analyze.sh
+++ cd ../bin
+++ pwd
++ DIR=/home/user/blockchain/vandal/bin
++ rm -rf facts-tmp
++ /home/user/blockchain/vandal/bin/decompile -o CALL JUMPI SSTORE SLOAD MLOAD MSTORE -d -n -t facts-tmp ../examples/const_call.hex
++ souffle -F facts-tmp ../datalog/const_call_addresses.dl
++ rm -rf facts-tmp
+
+$ ls -l
+total 4
+-rw-rw-r-- 1 user user 42 Nov 28 11:52 StaticCallAddresses.csv
+
+$ cat StaticCallAddresses.csv
+0x9ae9886c971279e771030ad5da37f227fb1e7f9
+```
+
+Hence, we see that for the example contract `examples/const_call.hex`, there is a `CALL` made to the constant address `0x9ae9886c971279e771030ad5da37f227fb1e7f9`.
