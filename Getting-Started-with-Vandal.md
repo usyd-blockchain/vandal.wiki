@@ -1,6 +1,13 @@
 ### Contents
 
 - [Overview](#overview)
+- [Prerequisites](#prerequisites)
+- [Basic Usage](#basic-usage)
+  - [Writing Analyses](#writing-analyses)
+  - [Decompiler Configuration](#decompiler-configuration)
+  - [Decompilation Example](#decompilation-example)
+- [Code Documentation](#code-documentation)
+- [Tests](#tests)
 
 ---
 
